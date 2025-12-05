@@ -1,0 +1,2694 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&family=Mulish:wght@700;800&display=swap');
+
+:root {
+    /* Основные цвета */
+    --color-white: #ffffff;
+    --color-black: #000000;
+    
+    /* Фоны */
+    --bg-primary: #f7f9fc;
+    --bg-secondary: #ffffff;
+    --bg-dark: #06255b;
+    --bg-light-gray: #e8e8e8;
+    
+    /* Текст */
+    --text-primary: #2f3034;
+    --text-secondary: #737b7d;
+    --text-dark: #313131;
+    --text-very-dark: #1a171b;
+    --text-gray: #4a4b4e;
+    
+    /* Акцентные цвета */
+    --color-orange: #da5d24;
+    --color-orange-light: #ff7c40;
+    --color-orange-dark: #ba4e1d;
+    
+    /* Границы и линии */
+    --border-light: #e2e2e2;
+    --border-gray: #d5d5d5;
+    --border-dashed: #a8acad;
+    
+    /* Дополнительные */
+    --color-disabled: #abb5c7;
+    
+    /* Прозрачные цвета для градиентов и оверлеев */
+    --bg-dark-80: rgba(6, 37, 91, 0.8);
+    --bg-dark-60: rgba(6, 37, 91, 0.6);
+    --bg-dark-100: rgba(6, 37, 91, 1);
+    --bg-dark-0: rgba(6, 37, 91, 0);
+    --color-orange-80: rgba(218, 93, 36, 0.8);
+    --color-orange-100: rgba(218, 93, 36, 1);
+    --color-white-95: rgba(255, 255, 255, 0.95);
+    --color-white-80: rgba(255, 255, 255, 0.8);
+    --color-white-50: rgba(255, 255, 255, 0.5);
+    --color-orange-light-80: rgba(255, 124, 64, 0.8);
+    --color-orange-light-50: rgba(255, 124, 64, 0.5);
+    --shadow-header: rgba(36, 68, 86, 0.1);
+    --shadow-card: rgba(6, 37, 91, 0.06);
+    --shadow-button: rgba(44, 11, 11, 0.15);
+    --overlay-light: rgba(0, 0, 0, 0.1);
+    --gradient-gray: rgba(115, 123, 125, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Source Sans Pro', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Шапка сайта - фиксированная вверху страницы */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    background: var(--bg-secondary);
+    box-shadow: 0px 4px 15px 0px var(--shadow-header);
+    z-index: 1000;
+}
+
+/* Контейнер содержимого шапки */
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 0 0 4px;
+    position: relative;
+}
+
+/* Логотип компании */
+.logo {
+    width: 200px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Изображение логотипа */
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Навигационное меню - центрировано */
+.nav-menu {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Ссылки навигационного меню */
+.nav-link {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+/* Блок действий в шапке (кнопки и переключатель языка) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+/* Переключатель языка */
+.language-selector {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Элемент языка в переключателе */
+.lang-item {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Иконка флага в переключателе языка */
+.lang-item .flag-icon {
+    width: 12px;
+    height: 12px;
+}
+
+/* Текст языка */
+.lang-text {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+    color: var(--bg-dark);
+    letter-spacing: 0.2px;
+}
+
+/* Активный язык - подчеркнут */
+.lang-item.active .lang-text {
+    text-decoration: underline;
+}
+
+/* Неактивный язык - полупрозрачный */
+.lang-item:not(.active) .lang-text {
+    opacity: 0.4;
+}
+
+/* Базовый стиль кнопки */
+.btn {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.3px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Основная кнопка - оранжевая */
+.btn-primary {
+    width: 143px;
+    height: 56px;
+    background: var(--color-orange);
+    color: var(--color-white);
+}
+
+/* Состояние наведения основной кнопки */
+.btn-primary:hover {
+    background: var(--color-orange-dark);
+}
+
+/* Главная секция (Hero) - первая секция с большим заголовком */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 1085px;
+    margin-top: 64px;
+    overflow: hidden;
+}
+
+/* Фоновый контейнер Hero секции */
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Фоновое изображение Hero секции */
+.hero-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Оверлей градиента сверху Hero секции */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 648px;
+    background: linear-gradient(to bottom, var(--bg-dark) 0%, var(--bg-dark-0) 100%);
+    z-index: 2;
+}
+
+/* Градиент слева Hero секции */
+.hero-gradient-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1028px;
+    background: linear-gradient(to bottom, var(--bg-dark) 0%, var(--bg-dark-0) 100%);
+    transform: rotate(270deg);
+    transform-origin: center;
+    z-index: 2;
+}
+
+/* Контейнер содержимого Hero секции */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 1728px;
+    margin: 0 auto;
+    padding-left: calc(4.17% + 18px);
+    padding-right: calc(4.17% + 18px);
+    padding-top: 144px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* Левая часть Hero секции с текстом */
+.hero-left {
+    flex: 1;
+    max-width: 600px;
+}
+
+/* Главный заголовок Hero секции */
+.hero-title {
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-white);
+    margin-bottom: 24px;
+    margin-top: 0;
+    max-width: 600px;
+}
+
+/* Жирный текст в заголовке */
+.hero-title strong {
+    font-weight: 700;
+}
+
+/* Первый подзаголовок Hero секции */
+.hero-subtitle-1 {
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-white);
+    margin-bottom: 16px;
+    margin-top: 0;
+    max-width: 550px;
+}
+
+/* Второй подзаголовок Hero секции */
+.hero-subtitle-2 {
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-white);
+    margin-bottom: 32px;
+    margin-top: 0;
+    max-width: 550px;
+}
+
+/* Контейнер кнопок Hero секции */
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 24px;
+}
+
+/* Основная кнопка Hero секции - полупрозрачный темный фон */
+.btn-hero-primary {
+    width: 194px;
+    height: 51px;
+    background: var(--bg-dark-60);
+    border: 2px solid var(--color-white);
+    color: var(--color-white);
+}
+
+/* Альтернативная основная кнопка Hero - белый фон */
+.btn-hero-primary-bottom {
+    width: 194px;
+    height: 51px;
+    background: var(--bg-secondary);
+    color: var(--bg-dark);
+}
+
+/* Вторичная кнопка Hero секции */
+.btn-hero-secondary {
+    width: 133px;
+    height: 51px;
+    background: var(--bg-secondary);
+    color: var(--bg-dark);
+}
+
+/* Оранжевая кнопка */
+.btn-orange {
+    width: 143px;
+    height: 56px;
+    background: var(--color-orange);
+    color: var(--color-white);
+}
+
+/* Состояние наведения оранжевой кнопки */
+.btn-orange:hover {
+    background: var(--color-orange-dark);
+}
+
+/* Отключенная кнопка Hero секции */
+.btn-hero-disabled {
+    width: 133px;
+    height: 51px;
+    background: var(--color-disabled);
+    color: var(--color-white);
+    cursor: not-allowed;
+}
+
+/* Ромбы в правой части Hero секции */
+.hero-diamonds {
+    position: relative;
+    margin-top: 20px;
+    margin-right: 20px;
+    z-index: 4;
+    pointer-events: none;
+    margin-left: auto;
+    width: fit-content;
+    height: 600px;
+    overflow: visible;
+}
+
+/* Первый ромб Hero секции - маленький темный слева */
+.hero-diamonds .diamond-header-1 {
+    width: 200px;
+    height: 200px;
+    background: var(--bg-dark-80);
+    border: 8px solid var(--color-white);
+    position: absolute;
+    top: 0px;
+    left: -300px;
+    transform: translateX(-50%) rotate(45deg);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Внутренняя рамка первого ромба Hero */
+.hero-diamonds .diamond-header-1::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid var(--color-white-50);
+    pointer-events: none;
+}
+
+/* Второй ромб Hero секции - большой оранжевый справа */
+.hero-diamonds .diamond-header-2 {
+    width: 600px;
+    height: 600px;
+    background: var(--color-orange-80);
+    position: absolute;
+    right: -505px;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Оранжевая обводка второго ромба Hero */
+.hero-diamonds .diamond-outline-orange {
+    width: 600px;
+    height: 600px;
+    position: absolute;
+    right: -505px;
+    top: calc(50% - 20px);
+    transform: translateY(-50%) rotate(45deg);
+    border: 2px solid var(--color-orange-light-80);
+    background: transparent;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Белая обводка второго ромба Hero */
+.hero-diamonds .diamond-outline-white {
+    width: 600px;
+    height: 600px;
+    position: absolute;
+    right: -505px;
+    top: calc(50% + 20px);
+    transform: translateY(-50%) rotate(45deg);
+    border: 2px solid var(--color-white-80);
+    background: transparent;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Третий ромб Hero секции - маленький темный слева внизу */
+.hero-diamonds .diamond-header-3 {
+    width: 140px;
+    height: 140px;
+    background: var(--bg-dark-80);
+    border: 8px solid var(--bg-dark-100);
+    position: absolute;
+    top: 250px;
+    left: -600px;
+    transform: rotate(45deg);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Внутренняя рамка третьего ромба Hero */
+.hero-diamonds .diamond-header-3::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: -20px;
+    right: 8px;
+    bottom: -20px;
+    border: 2px solid var(--color-orange-light-50);
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+/* Четвертый ромб Hero секции - средний темный справа внизу */
+.hero-diamonds .diamond-header-4 {
+    width: 220px;
+    height: 220px;
+    background: var(--bg-dark-80);
+    border: 8px solid var(--color-orange-100);
+    position: absolute;
+    bottom: -15px;
+    right: 190px;
+    transform: rotate(45deg);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Внутренняя рамка четвертого ромба Hero */
+.hero-diamonds .diamond-header-4::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: -20px;
+    bottom: -20px;
+    border: 2px solid var(--color-white-50);
+    pointer-events: none;
+}
+
+/* Текст внутри ромбов Hero секции */
+.hero-diamonds .diamond-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-weight: 900;
+    color: var(--color-white);
+    text-align: center;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+    font-size: 22px;
+    line-height: 0.85;
+}
+
+/* Корневой номер в правом нижнем углу Hero секции */
+.hero-root-number {
+    position: absolute;
+    bottom: 20px;
+    right: 4.17%;
+    z-index: 5;
+}
+
+/* Изображение корневого номера */
+.hero-root-number-image {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Старая секция услуг (возможно не используется, оставлена для совместимости) */
+.services-section {
+    position: relative;
+    width: 100%;
+    min-height: 900px;
+    background: var(--bg-dark);
+    padding: 60px 0 100px 0;
+    margin-top: 0;
+    overflow: visible;
+}
+
+/* Контейнер содержимого старой секции услуг */
+.services-content {
+    position: relative;
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* Текст в старой секции услуг */
+.services-text {
+    flex: 0 0 auto;
+    width: 408px;
+    padding-top: 40px;
+    margin-top: 0;
+    position: relative;
+    z-index: 10;
+}
+
+/* Заголовок старой секции услуг */
+.services-title {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-white);
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+/* Описание старой секции услуг */
+.services-description {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--color-white);
+    letter-spacing: 0.3px;
+    width: 384px;
+}
+
+/* Обертка изображения в старой секции */
+.services-image-wrapper {
+    position: relative;
+    flex: 1;
+    margin-left: auto;
+    transform: rotate(1.363deg);
+    transform-origin: center;
+}
+
+/* Изображение в старой секции */
+.services-image {
+    width: 100%;
+    max-width: 714.803px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Строка ромбов в старой секции */
+.services-diamonds-row {
+    max-width: 1728px;
+    margin: 120px auto 0;
+    padding: 0 4.17%;
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Обертка схемы в старой секции */
+.scheme-image-wrapper {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+/* Изображение схемы в старой секции */
+.scheme-image {
+    width: 400px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Базовый стиль старого ромба (возможно не используется) */
+.service-diamond {
+    position: absolute;
+    flex: 0 0 auto;
+    z-index: 1;
+}
+
+/* Форма старого ромба - квадрат, повернутый на 45 градусов */
+.service-diamond-shape {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform: rotate(45deg);
+    background: var(--bg-secondary);
+    border: 0.986px solid var(--border-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Текст внутри старого ромба */
+.service-diamond-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: 0.2958px;
+    width: 214px;
+    z-index: 2;
+}
+
+/* Изображение стрелки в старом ромбе */
+.service-diamond-arrow img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Контейнер стрелки в старом ромбе */
+.service-diamond-arrow {
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    width: 12.642px;
+    height: 12.642px;
+    transform: translateY(-50%) rotate(45deg);
+    z-index: 3;
+}
+
+/* Секция услуг - основной контейнер с синей и белой частями */
+.services-section-new {
+    position: relative;
+    width: 100%;
+    min-height: 950px;
+    display: flex;
+    overflow: visible;
+    padding-bottom: 0px;
+}
+
+/* Синяя боковая панель с текстом услуг */
+.services-aside-blue {
+    position: relative;
+    width: 25%;
+    min-height: 950px;
+    padding: 20px 0 0 0;
+    z-index: 1;
+    overflow: visible;
+}
+
+/* Фоновое изображение синего прямоугольника */
+.blue-rectangle-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Контейнер текста в синей части */
+.services-text-new {
+    position: relative;
+    padding: 60px 60px;
+    max-width: 408px;
+    z-index: 1;
+}
+
+/* Заголовок секции услуг */
+.services-title-new {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-white);
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+/* Описание секции услуг */
+.services-description-new {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-white);
+    letter-spacing: 0.3px;
+    width: 384px;
+}
+
+/* Белая основная часть секции услуг с ромбами */
+.services-main-white {
+    position: relative;
+    flex: 1;
+    background: var(--bg-primary);
+    min-height: 950px;
+    padding: 60px 4.17% 80px;
+    margin-left: 0;
+    z-index: 2;
+    overflow: visible;
+}
+
+/* Контейнер для всех ромбов - растягивается на всю ширину экрана */
+.services-diamonds-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100%;
+    min-height: 800px;
+    overflow: visible;
+    z-index: 15;
+    box-sizing: border-box;
+}
+
+/* Сетка ромбов - одна строка с 6 ромбами, расположенными по диагонали */
+.services-diamonds-grid {
+    position: absolute;
+    left: -430px;
+    top: 0;
+    bottom: 0;
+    width: calc(100vw + 250px);
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 0;
+    padding-left: 0;
+    padding-right: 8.17%;
+    box-sizing: border-box;
+    overflow: visible;
+    gap: calc((100vw - 6 * 220px - 8.17vw + 250px) / 5 - 40px);
+}
+
+/* Базовый стиль ромба - квадрат, повернутый на 45 градусов */
+.service-diamond-new {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 16;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    overflow: visible;
+    box-sizing: border-box;
+    border: 2px solid var(--border-gray);
+    background: var(--color-white-95);
+}
+
+/* Фоновые изображения ромбов (синие и белые) */
+.diamond-img-blue,
+.diamond-img-white {
+    position: absolute;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    object-fit: cover;
+    z-index: 0;
+    top: 2px;
+    left: 2px;
+    display: block;
+    border-radius: 0;
+    pointer-events: none;
+}
+
+/* Текст внутри ромба - повернут обратно для горизонтального отображения */
+.service-diamond-text-new {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+    width: 200px;
+    z-index: 2;
+    pointer-events: none;
+    color: var(--text-dark);
+    display: block;
+}
+
+/* Контейнер плюсика внутри ромба */
+.service-diamond-plus-new {
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 20px);
+    transform: translate(-50%, -50%) rotate(-45deg);
+    width: 14px;
+    height: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* Изображение плюсика с оранжевым фильтром */
+.service-diamond-plus-new img {
+    width: 10px;
+    height: 10px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(48%) sepia(93%) saturate(1352%) hue-rotate(1deg) brightness(98%) contrast(89%);
+}
+
+/* Позиционирование каждого ромба по диагонали */
+/* Ромб 1: Project consulting - внизу слева */
+.service-diamond-new-1 {
+    top: 440px;
+    left: 315px;
+}
+
+/* Ромб 2: Location analysis - второй слева, выше */
+.service-diamond-new-3 {
+    top: 635px;
+    left: 175px;
+}
+
+/* Ромб 3: Structural design - третий слева */
+.service-diamond-new-6 {
+    top: 440px;
+    left: 40px;
+}
+
+/* Ромб 4: Preparation of contract - четвертый слева, еще выше */
+.service-diamond-new-2 {
+    top: 250px;
+    left: -90px;
+}
+
+/* Ромб 5: Service and Support - пятый слева, почти вверху */
+.service-diamond-new-5 {
+    top: 55px;
+    left: -225px;
+}
+
+/* Ромб 6: Construction site consulting - самый правый, вверху */
+.service-diamond-new-4 {
+    top: 440px;
+    left: -550px;
+}
+
+/* Обертка для изображения схемы внизу справа */
+.scheme-image-wrapper-new {
+    position: absolute;
+    bottom: 20px;
+    right: calc(12% + 300px);
+    z-index: 0;
+    transform: rotate(1.363deg);
+    max-width: 726px;
+    width: 726px;
+    left: 450px;
+}
+
+/* Изображение схемы */
+.scheme-image-new {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.8;
+}
+
+/* Секция с призывом к прокрутке */
+.scroll-section {
+    position: relative;
+    width: 100%;
+    background: var(--bg-primary);
+    padding: 40px 0;
+}
+
+/* Контейнер содержимого секции прокрутки */
+.scroll-content {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Левая часть секции прокрутки */
+.scroll-left {
+    display: flex;
+    align-items: center;
+}
+
+/* Изображение корня в секции прокрутки */
+.scroll-root-image {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Центральная часть секции прокрутки */
+.scroll-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+/* Текст в секции прокрутки */
+.scroll-text {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-primary);
+    text-align: center;
+    margin: 0;
+}
+
+/* Обертка стрелки прокрутки */
+.scroll-arrow-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+/* Стрелка прокрутки */
+.scroll-arrow {
+    width: 40px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Секция карточек услуг */
+.service-cards-section {
+    position: relative;
+    width: 100%;
+    background: var(--bg-primary);
+    padding: 100px 0 200px 0;
+}
+
+.service-cards-header {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+    margin-bottom: 80px;
+}
+
+.service-cards-title-wrapper {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.service-cards-title {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.service-cards-subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.service-cards-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 37px;
+    min-height: 488px;
+}
+
+.service-card {
+    position: relative;
+    width: 100%;
+    max-width: 288px;
+    height: 488px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card-image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.service-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.service-card-number {
+    position: absolute;
+    top: 15px;
+    left: 37px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--color-orange);
+    letter-spacing: 0.3px;
+    z-index: 2;
+}
+
+.service-card-arrow {
+    position: absolute;
+    top: 30px;
+    left: 55px;
+    width: 12.642px;
+    height: 12.642px;
+    z-index: 2;
+}
+
+.service-card-arrow img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.service-card-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 37px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-primary);
+    text-align: left;
+    letter-spacing: 0.3px;
+    background: var(--color-white-95);
+    z-index: 2;
+    margin: 0;
+}
+
+/* Секция знаний о жизненном цикле */
+.lifecycle-section {
+    position: relative;
+    width: 100%;
+    background: var(--bg-primary);
+    padding: 100px 0;
+}
+
+.lifecycle-header {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 60px;
+}
+
+.lifecycle-title {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -1px;
+    flex: 1;
+}
+
+.lifecycle-description-part1 {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+    flex: 1;
+    margin: 0;
+}
+
+.lifecycle-description-part2 {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+    flex: 1;
+    margin: 0;
+}
+
+.lifecycle-center {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+.lifecycle-image-wrapper {
+    position: relative;
+    flex: 0 0 auto;
+    width: 1200px;
+    z-index: 1;
+}
+
+.lifecycle-image {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    display: block;
+    transform: none;
+}
+
+.lifecycle-process-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: auto;
+    max-width: 1007px;
+    background: var(--bg-secondary);
+    box-shadow: 0px 20px 50px 0px var(--shadow-card);
+    padding: 60px;
+    display: flex;
+    flex-direction: row;
+    gap: 48px;
+    align-items: flex-start;
+    z-index: 10;
+}
+
+.lifecycle-right-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+
+.lifecycle-nav {
+    position: relative;
+    z-index: 2;
+}
+
+.lifecycle-nav-buttons {
+    display: flex;
+    gap: 0;
+    width: 143px;
+    height: 72px;
+}
+
+.lifecycle-nav-btn {
+    position: relative;
+    width: 71.5px;
+    height: 72px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lifecycle-nav-btn.prev {
+    background: var(--bg-dark);
+}
+
+.lifecycle-nav-btn.next {
+    background: var(--color-orange);
+}
+
+.lifecycle-nav-btn.prev::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 7px 8px 7px 0;
+    border-color: transparent var(--color-white) transparent transparent;
+}
+
+.lifecycle-nav-btn.next::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 7px 0 7px 8px;
+    border-color: transparent transparent transparent var(--color-white);
+}
+
+.process-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    align-items: flex-start;
+    position: relative;
+}
+
+.process-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -24px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--border-dashed) 0px,
+        var(--border-dashed) 4px,
+        transparent 4px,
+        transparent 8px
+    );
+}
+
+.process-header {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    width: 100%;
+}
+
+.process-item.active .process-number {
+    color: var(--text-primary);
+}
+
+.process-item.active .process-title {
+    color: var(--text-primary);
+}
+
+.process-item:not(.active) .process-number {
+    color: var(--border-dashed);
+}
+
+.process-item:not(.active) .process-title {
+    color: var(--border-dashed);
+}
+
+.process-number {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: inline-block;
+    margin: 0;
+}
+
+.process-plus {
+    width: 12.642px;
+    height: 12.642px;
+    flex-shrink: 0;
+}
+
+.process-plus img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.process-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 0.85;
+    letter-spacing: -1px;
+    margin: 0;
+    width: 100%;
+}
+
+.lifecycle-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.lifecycle-detail-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -1px;
+    width: 100%;
+}
+
+.lifecycle-detail-text {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+    margin: 0;
+    width: 100%;
+}
+
+/* Values Section */
+.values-section {
+    position: relative;
+    width: 100%;
+    background: var(--bg-primary);
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+.values-section::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, var(--gradient-gray) 0%, transparent 100%);
+    transform: rotate(-45deg);
+    transform-origin: bottom left;
+    z-index: 0;
+}
+
+.values-content {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+    position: relative;
+    z-index: 1;
+}
+
+.values-top {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+    margin-bottom: 80px;
+}
+
+.values-left {
+    flex: 0 0 344px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.values-label {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-primary);
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+.values-title {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-orange);
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+.values-arrow {
+    width: 35px;
+    height: 11px;
+    transform: rotate(0deg);
+    margin-top: 4px;
+}
+
+.values-arrow img {
+    filter: brightness(0) saturate(100%) invert(48%) sepia(93%) saturate(1352%) hue-rotate(350deg) brightness(95%) contrast(86%);
+}
+
+.values-arrow img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.values-intro {
+    flex: 1;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.values-intro-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-very-dark);
+    letter-spacing: 0.3px;
+    flex: 1;
+    margin: 0;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 82px;
+}
+
+.value-item {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.value-item-title {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--text-dark);
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+.value-item-text {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+/* Clients Section */
+.clients-section {
+    position: relative;
+    width: 100%;
+    background: var(--bg-primary);
+    padding: 80px 0;
+}
+
+.clients-content {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+}
+
+.clients-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 60px;
+    letter-spacing: -1px;
+}
+
+.clients-logos {
+    display: flex;
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    position: relative;
+}
+
+.client-arrow-left,
+.client-arrow-right {
+    flex: 0 0 auto;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.client-arrow-left img,
+.client-arrow-right img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.client-logo {
+    flex: 0 0 auto;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 64px;
+}
+
+.client-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.client-logo-separator {
+    width: 1px;
+    height: 60px;
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--border-dashed) 0px,
+        var(--border-dashed) 4px,
+        transparent 4px,
+        transparent 8px
+    );
+    flex: 0 0 auto;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+    position: relative;
+    width: 100%;
+    background: var(--bg-primary);
+    padding: 100px 0;
+}
+
+.testimonials-content {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.testimonials-header {
+    flex: 0 0 290px;
+}
+
+.testimonials-title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.testimonials-subtitle {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+.testimonial-card {
+    position: relative;
+    background: var(--bg-secondary);
+    padding: 60px;
+    flex: 1;
+    min-height: 500px;
+}
+
+.testimonial-frame-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-top: 4px solid var(--color-orange-light);
+    border-left: 4px solid var(--color-orange-light);
+}
+
+.testimonial-frame-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-bottom: 4px solid var(--color-orange-light);
+    border-left: 4px solid var(--color-orange-light);
+}
+
+.testimonial-logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-top: 20px;
+}
+
+.testimonial-logo img {
+    max-width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+.testimonial-quote {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.testimonial-quote p {
+    font-family: 'Minion Pro', serif;
+    font-size: 19px;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--text-gray);
+    letter-spacing: 0.27px;
+    margin: 0;
+}
+
+.testimonial-author {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.testimonial-author-name {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: 0.18px;
+}
+
+.testimonial-author-role {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-orange-light);
+    letter-spacing: 0.27px;
+    margin: 0;
+}
+
+.testimonial-navigation {
+    position: absolute;
+    bottom: 60px;
+    right: 60px;
+}
+
+.testimonial-nav-buttons {
+    display: flex;
+    gap: 0;
+    width: 143px;
+    height: 72px;
+}
+
+.testimonial-nav-btn {
+    position: relative;
+    width: 71.5px;
+    height: 72px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testimonial-nav-btn.prev {
+    background: var(--bg-dark);
+}
+
+.testimonial-nav-btn.next {
+    background: var(--color-orange);
+}
+
+.testimonial-nav-btn.prev::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 7px 8px 7px 0;
+    border-color: transparent var(--color-white) transparent transparent;
+}
+
+.testimonial-nav-btn.next::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 7px 0 7px 8px;
+    border-color: transparent transparent transparent var(--color-white);
+}
+
+.testimonial-dots {
+    position: absolute;
+    bottom: 60px;
+    left: 60px;
+    display: flex;
+    gap: 15px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-gray);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: var(--color-orange-light);
+    width: 11px;
+    height: 11px;
+}
+
+/* Team Section */
+.team-section {
+    position: relative;
+    width: 100%;
+    background: var(--bg-primary);
+    padding: 100px 0;
+}
+
+.team-content {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+}
+
+.team-header {
+    margin-bottom: 120px;
+}
+
+.team-title {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.team-subtitle {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-orange);
+    letter-spacing: -1px;
+}
+
+.team-category {
+    margin-bottom: 120px;
+    position: relative;
+    padding-left: 100px;
+    min-height: 88px;
+}
+
+/* Engineers - wider container */
+.team-category:nth-of-type(2) {
+    padding-right: 0;
+}
+
+.team-category::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: repeating-linear-gradient(
+        to right,
+        var(--border-dashed) 0px,
+        var(--border-dashed) 6px,
+        transparent 6px,
+        transparent 12px
+    );
+}
+
+.team-categories-row {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 120px;
+    margin-top: 100px;
+    position: relative;
+    padding-top: 100px;
+}
+
+.team-categories-row .team-category {
+    position: relative;
+    padding-top: 0;
+}
+
+.team-categories-row .team-category-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 88px;
+}
+
+.team-categories-row::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: repeating-linear-gradient(
+        to right,
+        var(--border-dashed) 0px,
+        var(--border-dashed) 6px,
+        transparent 6px,
+        transparent 12px
+    );
+}
+
+.team-categories-row .team-category {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.team-categories-row .team-category::after {
+    display: none;
+}
+
+.team-category:last-of-type::after {
+    display: none;
+}
+
+.team-category-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 88px;
+}
+
+.team-category-bar {
+    width: 26px;
+    height: 88px;
+    background: var(--color-orange-light);
+    flex-shrink: 0;
+}
+
+.team-category-title {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--text-primary);
+    white-space: nowrap;
+    position: absolute;
+    left: -180px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: center;
+    width: 345px;
+    text-align: center;
+}
+
+.team-leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.team-member-large {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    position: relative;
+}
+
+.team-member-large .team-member-image {
+    flex: 0 0 325px;
+    height: 419px;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+}
+
+.team-member-large .team-member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+}
+
+.team-member-polygon {
+    position: absolute;
+    bottom: -20px;
+    width: 200px;
+    height: 200px;
+    z-index: 1;
+}
+
+.team-member-polygon-red {
+    right: -20px;
+    background: var(--color-orange-light);
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.team-member-polygon-blue {
+    left: -20px;
+    background: var(--bg-dark);
+    clip-path: polygon(0 0, 50% 0, 100% 50%, 100% 100%, 0 100%);
+}
+
+.team-member-info {
+    position: relative;
+    z-index: 1;
+}
+
+.team-member-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.team-member-name {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.team-member-role {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.role-arrow {
+    width: 19px;
+    height: 19px;
+    transform: rotate(0deg);
+}
+
+.team-member-role span {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.team-member-description {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.375;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+.team-member-social {
+    width: 20px;
+    height: 24px;
+}
+
+.team-member-social img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Team Grid for Cards */
+.team-grid {
+    display: grid;
+    gap: 0;
+    margin-bottom: 60px;
+    max-width: 100%;
+    width: 100%;
+    grid-template-columns: 1fr; /* Default: single column */
+}
+
+/* Technical staff - 6 columns in one row - moved to below */
+
+/* Engineers - 5 columns, wider cards */
+.team-category:nth-of-type(2) .team-grid {
+    grid-template-columns: repeat(5, minmax(250px, 1fr));
+    gap: 0;
+    max-width: calc(100% + 200px);
+    width: calc(100% + 200px);
+    margin-left: 0;
+}
+
+.team-category:nth-of-type(2) .team-grid .team-member-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Technical staff - 6 columns, wider cards */
+.team-category:nth-of-type(3) .team-grid {
+    grid-template-columns: repeat(6, minmax(200px, 1fr));
+    gap: 0;
+    max-width: calc(100% + 200px);
+    width: calc(100% + 200px);
+    margin-left: 0;
+}
+
+.team-category:nth-of-type(3) .team-grid .team-member-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Engineering Trainees - 2 columns */
+.team-categories-row .team-category:first-child .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+}
+
+/* Other Team Members - 1 column */
+.team-categories-row .team-category:last-child .team-grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 0;
+    max-width: 288px;
+}
+
+/* Engineering Trainees and Other Team Members - sequential layout */
+.team-categories-row .team-member-card {
+    height: auto;
+    padding-bottom: 24px;
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.team-categories-row .team-member-card-image {
+    width: 100%;
+    height: 342px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+/* All team sections - unified structure */
+.team-category:nth-of-type(2) .team-member-card-image,
+.team-category:nth-of-type(3) .team-member-card-image,
+.team-categories-row .team-member-card-image {
+    width: 100%;
+    height: 342px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.team-category:nth-of-type(2) .team-member-card-image img,
+.team-category:nth-of-type(3) .team-member-card-image img,
+.team-categories-row .team-member-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.team-categories-row .team-member-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.team-categories-row .team-member-card-name {
+    position: static;
+    padding: 24px 20px 0 20px;
+    white-space: normal;
+    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.2;
+    max-height: 2.4em;
+    box-sizing: border-box;
+}
+
+.team-categories-row .team-member-card-role {
+    position: static;
+    padding: 16px 20px 0 20px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.team-categories-row .team-member-card-role span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.team-member-card {
+    position: relative;
+    width: 100%;
+    max-width: 288px;
+    height: 488px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-secondary);
+    overflow: visible;
+    margin: 0 auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Technical staff - remove max-width constraint - DUPLICATE REMOVED, using above */
+
+/* Technical staff - remove max-width and margin constraints */
+.team-category:nth-of-type(3) .team-member-card {
+    max-width: none;
+    margin: 0;
+}
+
+/* Technical staff - same structure as Engineers */
+.team-category:nth-of-type(3) .team-member-card {
+    height: auto;
+    padding-bottom: 24px;
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.team-category:nth-of-type(3) .team-member-card-image {
+    width: 100%;
+    height: 342px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.team-category:nth-of-type(3) .team-member-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.team-category:nth-of-type(3) .team-member-card-name {
+    position: static;
+    padding: 24px 20px 0 20px;
+    white-space: normal;
+    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.2;
+    max-height: 2.4em;
+    box-sizing: border-box;
+}
+
+.team-category:nth-of-type(3) .team-member-card-role {
+    position: static;
+    padding: 16px 20px 0 20px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.team-category:nth-of-type(3) .team-member-card-role span {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: break-word;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.3;
+}
+
+.team-category:nth-of-type(3) .team-member-card-role span {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: break-word;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.3;
+}
+
+.team-member-card-image {
+    width: 100%;
+    height: 342px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.team-member-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Engineers - standard size, visible text */
+.team-category:nth-of-type(2) .team-member-card {
+    height: auto;
+    padding-bottom: 24px;
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.team-category:nth-of-type(2) .team-member-card-image {
+    width: 100%;
+    height: 342px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.team-category:nth-of-type(2) .team-member-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.team-member-card-name {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin: 0;
+    white-space: nowrap;
+    padding: 24px 37px 0 37px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.team-member-card-name-row {
+    padding: 24px 37px 0 37px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+}
+
+.team-member-card-name-row .team-member-card-name {
+    padding: 0;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.team-member-card-role {
+    padding: 16px 37px 0 37px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    min-width: 0;
+}
+
+.team-member-card-role span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+/* Engineers - sequential layout */
+.team-category:nth-of-type(2) .team-member-card-name {
+    position: static;
+    padding: 24px 20px 0 20px;
+    white-space: normal;
+    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.2;
+    max-height: 2.4em;
+    box-sizing: border-box;
+}
+
+.team-category:nth-of-type(2) .team-member-card-name-row {
+    position: static;
+    padding: 24px 20px 0 20px;
+    box-sizing: border-box;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+}
+
+.team-category:nth-of-type(2) .team-member-card-name-row .team-member-card-name {
+    padding: 0;
+    flex: 0 0 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: visible;
+    margin: 0;
+}
+
+.team-category:nth-of-type(2) .team-member-card-role {
+    position: static;
+    padding: 16px 20px 0 20px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.team-category:nth-of-type(2) .team-member-card-role span {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: break-word;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.3;
+}
+
+.role-arrow-small {
+    width: 19px;
+    height: 19px;
+    transform: rotate(0deg);
+    flex-shrink: 0;
+}
+
+.team-member-card-role span {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.team-member-apply {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+/* Engineers - button in top right corner of image */
+.team-category:nth-of-type(2) .team-member-card-image {
+    position: relative;
+}
+
+.team-category:nth-of-type(2) .team-member-apply {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+}
+
+.apply-btn {
+    width: 84px;
+    height: 24px;
+    background: var(--color-orange-light);
+    border: none;
+    border-radius: 13px;
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px 0px var(--shadow-button);
+    transition: all 0.3s ease;
+}
+
+.apply-btn:hover {
+    background: var(--color-orange);
+}
+
+/* Footer */
+.footer {
+    position: relative;
+    width: 100%;
+    background: var(--bg-secondary);
+    padding-top: 80px;
+}
+
+.footer-content {
+    max-width: 1728px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.footer-main {
+    position: relative;
+    min-height: 406px;
+    padding: 0;
+    margin-bottom: 80px;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+}
+
+.footer-map-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    background: var(--bg-light-gray);
+}
+
+.footer-map-background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--overlay-light);
+    z-index: 1;
+}
+
+.footer-map {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    position: relative;
+    z-index: 0;
+}
+
+.footer-contact {
+    position: relative;
+    z-index: 2;
+    width: 493px;
+    background: var(--bg-secondary);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    margin-left: 4.17%;
+}
+
+.footer-contact-header {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.footer-contact-content {
+    flex: 1;
+}
+
+.footer-logo {
+    width: 200px;
+    height: 55px;
+    flex-shrink: 0;
+}
+
+.footer-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.footer-contact-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    margin-top: 0;
+}
+
+.footer-contact-info {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+}
+
+.footer-contact-info p {
+    margin: 0 0 4px 0;
+}
+
+.footer-contact-info p:nth-child(3),
+.footer-contact-info p:nth-child(4) {
+    margin-bottom: 16px;
+}
+
+.footer-email {
+    color: var(--color-orange-light) !important;
+}
+
+.footer-social {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 2px solid var(--color-orange-light);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.footer-social-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+.footer-social-icons {
+    display: flex;
+    gap: 16px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--color-orange-light);
+    border-radius: 50%;
+    text-decoration: none;
+    color: var(--color-orange-light);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.social-icon span {
+    display: block;
+}
+
+.footer-images {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    height: 406px;
+    overflow: hidden;
+}
+
+.footer-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.footer-bottom {
+    background: var(--bg-dark);
+    opacity: 0.95;
+    padding: 24px 0;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+}
+
+.footer-bottom-content {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 4.17%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--color-white);
+    letter-spacing: 0.3px;
+}
+
+.footer-copyright {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--color-white);
+    letter-spacing: 0.3px;
+}
+
+.footer-tagline {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--color-white);
+    letter-spacing: 0.3px;
+    text-align: right;
+}
+
+
